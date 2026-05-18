@@ -7,6 +7,7 @@ use App\Models\Club;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class VicePresidentController extends Controller
 {
@@ -35,22 +36,33 @@ class VicePresidentController extends Controller
         }
 
         $data = $request->validate([
-            'name'     => 'required|string|max:255',
-            'email'    => 'required|email|unique:users,email',
-            'password' => 'required|min:6|confirmed',
+            'name' => 'required|string|max:255',
         ]);
+
+        // Tự sinh email từ slug CLB + hậu tố cố định
+        $slug     = \Illuminate\Support\Str::slug($club->name, '');
+        $email    = 'vp.' . $slug . '@clb.edu.vn';
+        $password = 'password123';
+
+        // Đảm bảo email chưa tồn tại
+        if (\App\Models\User::where('email', $email)->exists()) {
+            $email = 'vp.' . $slug . '.' . time() . '@clb.edu.vn';
+        }
 
         $user = User::create([
             'name'    => $data['name'],
-            'email'   => $data['email'],
-            'password'=> Hash::make($data['password']),
+            'email'   => $email,
+            'password'=> Hash::make($password),
             'role_id' => \App\Models\Role::where('name', 'vice_president')->value('id'),
             'club_id' => $club->id,
         ]);
 
         $club->update(['vice_president_user_id' => $user->id]);
 
-        return back()->with('success', "Đã cấp tài khoản phó chủ nhiệm cho <strong>{$user->name}</strong>.");
+        return back()->with('success',
+            "Đã cấp tài khoản phó chủ nhiệm cho <strong>{$user->name}</strong>.<br>" .
+            "Email: <strong>{$email}</strong> – Mật khẩu: <strong>{$password}</strong>"
+        );
     }
 
     /** Đặt lại mật khẩu phó chủ nhiệm */

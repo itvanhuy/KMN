@@ -161,23 +161,6 @@
                     @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
 
-                <div class="form-group">
-                    <label class="form-label">Email đăng nhập <span style="color:#dc2626">*</span></label>
-                    <input type="email" name="email" class="form-control {{ $errors->has('email') ? 'is-invalid' : '' }}"
-                           value="{{ old('email') }}" placeholder="vicepresident@clb.edu.vn" required>
-                    @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Mật khẩu <span style="color:#dc2626">*</span></label>
-                    <input type="password" name="password" class="form-control" placeholder="Tối thiểu 6 ký tự" required>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Xác nhận mật khẩu <span style="color:#dc2626">*</span></label>
-                    <input type="password" name="password_confirmation" class="form-control" placeholder="Nhập lại mật khẩu" required>
-                </div>
-
                 <div style="background:#ecfeff;border:1px solid #a5f3fc;border-radius:10px;padding:.9rem;margin-bottom:1.25rem;font-size:.82rem;color:#0e7490">
                     <i class="fas fa-info-circle"></i>
                     Tài khoản phó chủ nhiệm chỉ có quyền <strong>duyệt/từ chối đơn đăng ký</strong> của CLB <strong>{{ $club->name }}</strong>.
